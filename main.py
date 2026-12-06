@@ -416,6 +416,7 @@ def lonlat_to_xy(lon, lat, x0, y0, x1, y1):
 # ------------------------------------------------------------------ layout
 def draw_card(d, s, x, y, w, h):
     n, badge_lbl, region, place, head, body, src, _pin, kind = s
+    top = y  # card top; y is reused below as the text cursor
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=RULE, width=1)
     # top row: number circle + badge
     num_circle(d, x + 14, y + 13, n)
@@ -437,7 +438,7 @@ def draw_card(d, s, x, y, w, h):
     bf2 = F(SERIF, 10)
     para(d, x + 8, y + 2, body, bf2, (60, 58, 52), w - 16, 12, max_lines=2)
     sf = F(SANS, 8)
-    d.text((x + 8, y + h - 12), "%s \u2014 7 Dec 2026" % src, font=sf, fill=GREY)
+    d.text((x + 8, top + h - 12), "%s \u2014 7 Dec 2026" % src, font=sf, fill=GREY)
 
 
 def draw_hero(d, x, y, w, h):
